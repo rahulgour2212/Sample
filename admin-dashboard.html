@@ -1,0 +1,79 @@
+<div class="container-fluid">
+  <div class="row vh-100">
+
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-gradient sidebar text-white shadow-lg p-3">
+      <div class="sticky-top">
+        <h3 class="text-center mb-4 fw-bold">Admin Panel</h3>
+        <ul class="nav flex-column fs-6">
+             <li class="nav-item mb-2">
+            <a class="nav-link text-white sidebar-link" routerLink="/admin-dashboard">
+              <i class="bi bi-door-closed-fill me-2"></i> Home
+            </a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link text-white sidebar-link" routerLink="/manage-rooms">
+              <i class="bi bi-door-closed-fill me-2"></i> Room Management
+            </a>
+          </li>
+          <li class="nav-item mb-2">
+            <a class="nav-link text-white sidebar-link" routerLink="/admin/bookings">
+              <i class="bi bi-journal-text me-2"></i> Booking Management
+            </a>
+          </li>
+        
+          <li class="nav-item mb-2">
+            <a class="nav-link text-white sidebar-link" routerLink="/admin/reports">
+              <i class="bi bi-bar-chart-fill me-2"></i> Manage Complaints
+            </a>
+          </li>
+          <li class="nav-item mt-4 border-top pt-3">
+            <a class="nav-link text-white sidebar-link" routerLink="/admin/profile">
+              <i class="bi bi-person-circle me-2"></i> Profile
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 py-4 bg-light">
+      <h2 class="fw-bold mb-4">Welcome, <span class="text-primary">{{ adminName }}</span>!</h2>
+
+      <div class="row g-4">
+        <!-- Bookings -->
+        <div class="col-md-4">
+          <div class="card shadow dashboard-card border-0 h-100 bg-white hover-lift">
+            <div class="card-body">
+              <h5 class="card-title text-primary">Total Bookings</h5>
+              <p class="mb-1">📅 Daily: <strong>{{ totalBookings.daily }}</strong></p>
+              <p class="mb-1">📈 Weekly: <strong>{{ totalBookings.weekly }}</strong></p>
+              <p>📆 Monthly: <strong>{{ totalBookings.monthly }}</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rooms -->
+        <div class="col-md-4">
+          <div class="card shadow dashboard-card border-0 h-100 bg-white hover-lift">
+            <div class="card-body">
+              <h5 class="card-title text-success">Available Rooms</h5>
+              <p class="display-6">{{ availableRooms }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trends -->
+        <div class="col-md-4">
+          <div class="card shadow dashboard-card border-0 h-100 bg-white hover-lift">
+            <div class="card-body">
+              <h5 class="card-title text-info">Booking Trends</h5>
+              <p class="text-muted">Chart integration coming soon...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>

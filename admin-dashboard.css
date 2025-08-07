@@ -1,0 +1,28 @@
+/* Sidebar Gradient */
+.sidebar {
+  min-height: 100vh;  /* ensure it stretches full screen height */
+  background-color: #343a40;
+  color: white;
+}
+
+.sidebar-link {
+  transition: background 0.3s, transform 0.2s;
+  padding: 10px 15px;
+  border-radius: 0.5rem;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+/* Dashboard Card Styles */
+.dashboard-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 1rem;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,144 @@
+<div class="container-fluid mt-4">
+  <h3 class="mb-4">Manage Rooms</h3>
+
+  <!-- Search & Filter Section -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <input type="text" class="form-control" placeholder="Search by Room Number or Type" [(ngModel)]="searchTerm">
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-select" [(ngModel)]="filterRoomType">
+        <option value="">All Room Types</option>
+        <option *ngFor="let type of roomTypes">{{ type }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-select" [(ngModel)]="filterStatus">
+        <option value="">All Status</option>
+        <option>Available</option>
+        <option>Not Available</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <input type="date" class="form-control" [(ngModel)]="filterDate">
+    </div>
+
+    <div class="col-md-3 text-end">
+      <button class="btn btn-outline-primary" (click)="applyFilters()">Apply Filters</button>
+    </div>
+  </div>
+
+  <!-- Room Table -->
+  <div class="table-responsive shadow rounded">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th (click)="sortBy('roomNumber')">Room #</th>
+          <th (click)="sortBy('roomType')">Room Type</th>
+          <th (click)="sortBy('price')">Price</th>
+          <th (click)="sortBy('availability')">Status</th>
+          <th>Amenities</th>
+          <th (click)="sortBy('maxOccupancy')">Occupancy</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let room of filteredRooms">
+          <td>{{ room.roomNumber }}</td>
+          <td>{{ room.roomType }}</td>
+          <td>₹{{ room.price }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-success': room.availability === 'Available',
+              'bg-danger': room.availability === 'Not Available'
+            }">
+              {{ room.availability }}
+            </span>
+          </td>
+          <td>{{ room.amenities.join(', ') }}</td>
+          <td>{{ room.maxOccupancy }}</td>
+          <td>
+             <button class="btn btn-sm btn-primary me-2" (click)="openEditForm(room)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteRoom(room.roomNumber)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+     
+  <div class="text-end">
+       <button class="btn btn-success" (click)="showAddRoomForm = true">Add Room</button>
+  </div>
+<!--add room -->
+  <div *ngIf="showAddRoomForm" class="card mt-4 p-3">
+  <h5>Add New Room</h5>
+  <div class="row g-2">
+    <div class="col-md-3">
+      <input type="number" class="form-control" placeholder="Room Number" [(ngModel)]="newRoom.roomNumber" />
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="newRoom.roomType">
+        <option value="">Select Room Type</option>
+        <option *ngFor="let type of roomTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control" placeholder="Price" [(ngModel)]="newRoom.price" />
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="newRoom.availability">
+        <option value="">Select Availability</option>
+        <option value="Available">Available</option>
+        <option value="Not Available">Not Available</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control" placeholder="Amenities (comma separated)" [(ngModel)]="newRoom.amenitiesInput" />
+    </div>
+    <div class="col-md-2">
+      <input type="number" class="form-control" placeholder="Max Occupancy" [(ngModel)]="newRoom.maxOccupancy" />
+    </div>
+    <div class="col-md-6 text-end">
+      <button class="btn btn-primary me-2" (click)="addRoom()">Add</button>
+      <button class="btn btn-secondary" (click)="showAddRoomForm = false">Cancel</button>
+    </div>
+   </div>
+  </div>
+
+  <!-- Edit Room Form -->
+<div *ngIf="showEditRoomForm" class="card mt-4 p-3 bg-light">
+  <h5>Edit Room - {{ editRoomModel.roomNumber }}</h5>
+  <div class="row g-2">
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="editRoomModel.roomType">
+        <option value="">Select Room Type</option>
+        <option *ngFor="let type of roomTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control" placeholder="Price" [(ngModel)]="editRoomModel.price" />
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="editRoomModel.availability">
+        <option value="">Select Availability</option>
+        <option value="Available">Available</option>
+        <option value="Not Available">Not Available</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <input type="text" class="form-control" placeholder="Amenities (comma separated)" [(ngModel)]="editRoomModel.amenitiesInput" />
+    </div>
+    <div class="col-md-2">
+      <input type="number" class="form-control" placeholder="Max Occupancy" [(ngModel)]="editRoomModel.maxOccupancy" />
+    </div>
+    <div class="col-md-6 text-end">
+      <button class="btn btn-primary me-2" (click)="updateRoom()">Update</button>
+      <button class="btn btn-secondary" (click)="showEditRoomForm = false">Cancel</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
